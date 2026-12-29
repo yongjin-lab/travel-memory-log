@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Travel & Memory Log · 여행 기록장
 
-## Getting Started
+**제주에 도착한 날, 공항 다음에는 어디에 갔을까요?** 여행과 출장에서 들른 곳을 시간순으로 정리하고, 지도에서 위치를 짚어 보며 지출까지 돌아보는 다이어리입니다.
 
-First, run the development server:
+## 제주도 봄 여행으로 둘러보기
 
-```bash
+1. 처음 열면 [제주도 3박 4일 예시](lib/mock-data.ts)가 보입니다. 타임라인에서 제주국제공항을 선택해 지도에서 위치를 확인하세요.
+2. 식당이나 관광지 한 곳을 추가하고 방문 시각, 금액, 메모를 남겨 보세요. 타임라인의 순서와 총지출이 어떻게 달라지는지 살펴보세요.
+3. 페이지를 새로고침해 방금 추가한 기록이 남아 있는지 확인하세요.
+
+> 기록은 같은 브라우저의 `localStorage`에 저장됩니다. 다른 기기와 동기화되지 않으며 사이트 데이터를 지우면 기록도 사라집니다.
+
+## 코드 둘러보기
+
+| 궁금한 점 | 시작할 파일 |
+| --- | --- |
+| 기록을 추가하면 합계와 선택 항목이 어떻게 바뀔까? | [TravelDiaryApp](components/TravelDiaryApp.tsx) |
+| 방문 장소를 지도에 어떻게 표시할까? | [Leaflet 지도](components/TripMap.tsx) |
+| 첫 방문과 재방문은 어떻게 구분할까? | [저장과 복원](lib/storage.ts) |
+
+## 로컬 실행
+
+Node.js 22와 npm을 준비한 뒤 저장소 루트에서 실행하세요.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[localhost:3000](http://localhost:3000)에서 열어 보세요. 코드 검사는 `npm run lint`, 배포용 빌드는 `npm run build`로 실행합니다.
